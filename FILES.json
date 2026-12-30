@@ -1699,8 +1699,8 @@
     },
     {
       "path": "COMPONENTS.md",
-      "sha256": "6252193dbc82e6f1ade4a8c1c6d033be73795b80741c2ee33a01d6ebfaf7dc2f",
-      "bytes": 5968
+      "sha256": "cdc8416dec8ab488c57291d0d491319c92f89d843fe58fc8d10069cfb946dd6f",
+      "bytes": 6034
     },
     {
       "path": "MIGRATION.md",
@@ -1709,8 +1709,8 @@
     },
     {
       "path": "TOOLS.md",
-      "sha256": "5219c075d612c141a6c7610b2a3434ac512ecff39d9593ab35c52a99cc777a8a",
-      "bytes": 7248
+      "sha256": "1c1328c6e801dd567ae4b7412dce8d8dd80cf1dc55d0c676f94c7ceb495edfea",
+      "bytes": 7383
     },
     {
       "path": "WORKFLOWS.md",
