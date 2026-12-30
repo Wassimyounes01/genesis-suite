@@ -4,11 +4,40 @@
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
 
-`genesis-context-graph` makes reusable context inspectable. You register a bounded source card with a SHA256 artifact, attributes, applicability, contraindications, and optional evaluation evidence. Queries match terms only while source evidence is current; an explicit approval receipt can be required for the returned candidate, and every transfer remains a candidate until the target validates it.
+Turn a useful lesson from an earlier project into a **searchable note linked to its source**. When the source changes, the old note stops appearing as a current recommendation.
 
 **Visible source provenance.** **Freshness-aware matching.** **Approval-aware candidates.**
 
 [Use cases](#use-cases) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [API](#api) · [Comparison](#comparison) · [Limitations](#limitations) · [Related components](#related-components)
+
+## Does a rule from the last project apply here?
+
+The demo saves a rule about requiring a passing check, then searches for `bounded evidence`. It finds one note with approval for the original use. Its transfer status is still `candidate-unverified` because nobody has tested the rule on the new task.
+
+- **Reuse a checklist** — Tag a review technique by topic and record where it applies. Find that specific technique when preparing the next review.
+- **Catch an outdated rule** — Link a note to the exact source file that justified it. If the file changes, revisit the rule before sharing it with another team.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. Compare `userApproved` and `transferStatus` in the result, then inspect the [source and approval example](examples/demo.cjs).
+
+Your team chooses and labels the lessons. Search matches terms, and each new application still needs a check of its own.
+
+## Bring a useful charting lesson into a different report
+
+A saved chat can tell you that a chart worked last quarter. It rarely explains whether the underlying report has changed since the team approved that layout.
+
+**Worked example** — Save a card for an approved weekly report with a lesson tagged `seasonal returns`. Record that the chart shows a rate alongside its order count. Search for those terms while drafting a monthly report. Inspect the source and treat the lesson as a candidate. Edit the original report and repeat the search. The stale card should drop out of current matches.
+
+**What you gain** — A designer can trace the recommendation back to its example and test whether small monthly samples make the chart misleading.
+
+**When to keep it simple** — A bookmark is simpler for one stable reference. Matching a lesson does not approve its use in a new report.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+`genesis-context-graph` makes reusable context inspectable. You register a bounded source card with a SHA256 artifact, attributes, applicability, contraindications, and optional evaluation evidence. Queries match terms only while source evidence is current; an explicit approval receipt can be required for the returned candidate, and every transfer remains a candidate until the target validates it.
+
+</details>
 
 ## Use cases
 
@@ -34,8 +63,7 @@ The diagram follows this route from source proof to a candidate transfer. “Use
 ## Quickstart
 
 ```sh
-git clone https://github.com/your-organization/genesis-context-graph.git
-cd genesis-context-graph
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -91,8 +119,8 @@ The tests cover fresh approved matching, stale-source exclusion, approval valida
 
 ## Related components
 
-- [genesis-task-ledger](https://github.com/your-organization/genesis-task-ledger) records criterion-bound checks and artifact proofs.
-- [genesis-plan-graph](https://github.com/your-organization/genesis-plan-graph) schedules dependency-ready work with declared ownership.
-- [genesis-task-adaptation](https://github.com/your-organization/genesis-task-adaptation) records source-backed changes and rechecks.
-- [genesis-worker-router](https://github.com/your-organization/genesis-worker-router) routes injected providers under bounded limits.
-- [genesis-suite](https://github.com/your-organization/genesis-suite) integrates the public modules.
+- **genesis-task-ledger** records criterion-bound checks and artifact proofs.
+- **genesis-plan-graph** schedules dependency-ready work with declared ownership.
+- **genesis-task-adaptation** records source-backed changes and rechecks.
+- **genesis-worker-router** routes injected providers under bounded limits.
+- **genesis-suite** integrates the public modules.

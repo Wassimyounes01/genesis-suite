@@ -44,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "bf3ab67fad51fb5ecc4856e2dcf1a47095ff52671d254c5b399a919f15e975fe",
-      "bytes": 4855
+      "sha256": "a0cccb44a03394f5b8888daed8df4eb823a5a14b4d336948ee640f7c73e75183",
+      "bytes": 5895
     },
     {
       "path": "SECURITY.md",
@@ -109,7 +109,7 @@
     },
     {
       "path": "modules-lock.json",
-      "sha256": "8bdbbba526257be07581d18a2ad7d0ca6e35b3bac01d566a2899377d1b46f116",
+      "sha256": "a15e1726bcfa71e854fa5574ae9d544e0dfd0a996a800b8583da1ef2ed32da06",
       "bytes": 47182
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "path": "modules/genesis-batch-drafts/FILES.json",
-      "sha256": "a92db53f7c8ccd78ce5083cc2d7eed64f4127cec81a84baf5df89091ffb12ae4",
+      "sha256": "07d308b4c53c18c719eeb792e6b4f1d702d3d78ef5a8ffb33600357c95f68e66",
       "bytes": 2901
     },
     {
@@ -144,8 +144,8 @@
     },
     {
       "path": "modules/genesis-batch-drafts/README.md",
-      "sha256": "a95b8f17904ce321a8a6fe4d6b65e6a4b578a0c7040251f366c9b8ed0317d2f5",
-      "bytes": 2486
+      "sha256": "590b417867cc21766394bbda74978319cc05af01237efcb23f5ac4190a45be1b",
+      "bytes": 4318
     },
     {
       "path": "modules/genesis-batch-drafts/SOURCE-MANIFEST.json",
@@ -229,8 +229,8 @@
     },
     {
       "path": "modules/genesis-change-impact/README.md",
-      "sha256": "81147f0da092852611b4a9eefaeb466874dccc7918092c7dd7f6b2a976e19729",
-      "bytes": 3324
+      "sha256": "a7bdc4b03228500bb4e8d86ebca2aece37db82f13ff4b25077aca5bd2eb0ef67",
+      "bytes": 4107
     },
     {
       "path": "modules/genesis-change-impact/docs/cover.svg",
@@ -284,8 +284,8 @@
     },
     {
       "path": "modules/genesis-charter-lab/README.md",
-      "sha256": "64d6e2e25c550167d7ff43f810ae964c9cba5dde9f7d0263dbc90167979e2386",
-      "bytes": 8830
+      "sha256": "38c65343660d7e40cc25dc919e3ba524d4ec6d7c591c64e67a61d5090429d952",
+      "bytes": 10712
     },
     {
       "path": "modules/genesis-charter-lab/SECURITY.md",
@@ -354,7 +354,7 @@
     },
     {
       "path": "modules/genesis-constraint-compiler/FILES.json",
-      "sha256": "7e043eec5cef64b533a1e66b983b7446e768b4343d126eacad60247a13924415",
+      "sha256": "fd2d9d450c6f6933afd2f6ecc54ee0e64bedbc79236496175e508151b3fbc92f",
       "bytes": 2401
     },
     {
@@ -369,8 +369,8 @@
     },
     {
       "path": "modules/genesis-constraint-compiler/README.md",
-      "sha256": "fd1f85954cd4469a9d6cd19fee09fc14caf237b31017aa6bb7324804e1978427",
-      "bytes": 2354
+      "sha256": "fad1c43744aaaf070344d3dc7c5b0b7ed0e679cbbc9a2606c0fb52b37a4cfa32",
+      "bytes": 4080
     },
     {
       "path": "modules/genesis-constraint-compiler/SOURCE-MANIFEST.json",
@@ -444,8 +444,8 @@
     },
     {
       "path": "modules/genesis-context-graph/README.md",
-      "sha256": "158b009cc0f179cd68547785a10ccc29aef0aa539ae277f963560a482cef1ad4",
-      "bytes": 7341
+      "sha256": "61cbc64cec63fbebd7ab3bf0b146fbc992958c640e442d015fe2e37ba2b77391",
+      "bytes": 9069
     },
     {
       "path": "modules/genesis-context-graph/SECURITY.md",
@@ -519,8 +519,8 @@
     },
     {
       "path": "modules/genesis-evidence-collector/README.md",
-      "sha256": "d23bc839c624bea0089d76ce02f9f878f595212ea1db55c69d04b1f3ad154a6c",
-      "bytes": 3508
+      "sha256": "22d22eefc15545020e0f3ed30dcaecadb98c71f3f015d2fb9e4dd4e0c116af18",
+      "bytes": 4489
     },
     {
       "path": "modules/genesis-evidence-collector/docs/cover.svg",
@@ -574,8 +574,8 @@
     },
     {
       "path": "modules/genesis-night-research/README.md",
-      "sha256": "3a1e127d86e57003628ead281bfa68ab4f7b2b3fe70b6e7a46a3a0380ac1cbf7",
-      "bytes": 7991
+      "sha256": "b58a8c9dc03deb0537ff7b2b7ab9f91a2aa11900ccb5af1ebe3dbe164873d6ee",
+      "bytes": 9788
     },
     {
       "path": "modules/genesis-night-research/SECURITY.md",
@@ -644,7 +644,7 @@
     },
     {
       "path": "modules/genesis-paired-experiments/FILES.json",
-      "sha256": "d196167420fc6508b3a621891ca88ac5b21572f4b66c69a64395bc0fcb6d6ca2",
+      "sha256": "13e977717ce5bb46f666da70468014cdf30d660dd919148856698437896c0ac9",
       "bytes": 2401
     },
     {
@@ -659,8 +659,8 @@
     },
     {
       "path": "modules/genesis-paired-experiments/README.md",
-      "sha256": "049a16601f3fabab6641bcd8102e3301261129bf9e978fe70728191ff124e51d",
-      "bytes": 2475
+      "sha256": "b31341fe03a8dfc892a4832e17e9b4495dd6b4bf262249b49e9002d1d67a4eb0",
+      "bytes": 4341
     },
     {
       "path": "modules/genesis-paired-experiments/SOURCE-MANIFEST.json",
@@ -734,8 +734,8 @@
     },
     {
       "path": "modules/genesis-plan-graph/README.md",
-      "sha256": "3ef98316d52c0f22addf32828cd6651cb2556ff6db252018c0d0c6ee191cd8ac",
-      "bytes": 6272
+      "sha256": "45f9cb9681374bbb2ce88fcfa57aac97f315f58485cd310576d30a4ce267876d",
+      "bytes": 7940
     },
     {
       "path": "modules/genesis-plan-graph/SECURITY.md",
@@ -819,8 +819,8 @@
     },
     {
       "path": "modules/genesis-prompt-kit/README.md",
-      "sha256": "938e51c5f73d8614b1e1bb37e7443ade9c440be9aaf7735d259add2c60f632c4",
-      "bytes": 7075
+      "sha256": "de2a27e4a9724b507fc31a98c16c268cb3c6f479957e73f6b119ceedf18c61ec",
+      "bytes": 8393
     },
     {
       "path": "modules/genesis-prompt-kit/SECURITY.md",
@@ -834,13 +834,13 @@
     },
     {
       "path": "modules/genesis-prompt-kit/docs/DESIGN-TRIAL.md",
-      "sha256": "1620c4087111c6c0d815882c8dc5ed2fd39f4a37d7a445a85bc841d71b01af36",
-      "bytes": 4339
+      "sha256": "83cc4ed75a60099f75ba493ca0a481cc4b98ba2b6bd5a5f60931c59ca0c406cf",
+      "bytes": 3721
     },
     {
       "path": "modules/genesis-prompt-kit/docs/FOUNDATIONS.md",
-      "sha256": "adc633bc505cee574b526e12fded73f4101ad60bd44deec8957302c0e2dcc971",
-      "bytes": 6396
+      "sha256": "60502865ddc5c989870afc8a324ac508791162b9a9b65f4831aca0676a334190",
+      "bytes": 5882
     },
     {
       "path": "modules/genesis-prompt-kit/docs/REPOSITORY-DESIGN-PROMPT.md",
@@ -914,8 +914,8 @@
     },
     {
       "path": "modules/genesis-regression-memory/README.md",
-      "sha256": "4f5ccd6bca8e8553851422d9019d9b8e85ece7e60a8e0527e610efbdfc0ff12c",
-      "bytes": 3767
+      "sha256": "7429516c32fe08a86ebfd21fc9cc6d0de14787520fcb1909c846d6b461a21c02",
+      "bytes": 4656
     },
     {
       "path": "modules/genesis-regression-memory/docs/cover.svg",
@@ -964,8 +964,8 @@
     },
     {
       "path": "modules/genesis-release-integrity/README.md",
-      "sha256": "3f2f648a43bc165e51a3793c06ce6d12294645f57c066df2973cc5d054c0e844",
-      "bytes": 3333
+      "sha256": "d60d05dd0c3857b0476905fc5c9244595a8f10dd925adce1372054755082f5bf",
+      "bytes": 4260
     },
     {
       "path": "modules/genesis-release-integrity/docs/cover.svg",
@@ -1019,8 +1019,8 @@
     },
     {
       "path": "modules/genesis-repo-atlas/README.md",
-      "sha256": "f69c4d92c1811ddde025d8a7a8f831b11d7c03fe2023271a62fef449e7b80105",
-      "bytes": 7501
+      "sha256": "533c6a75c79f8f5f9c2e7016d870520dc91ecc661c3624a74003c8172154e974",
+      "bytes": 9306
     },
     {
       "path": "modules/genesis-repo-atlas/SECURITY.md",
@@ -1099,8 +1099,8 @@
     },
     {
       "path": "modules/genesis-review-gate/README.md",
-      "sha256": "00427d5d059e062aa763506452c6d37bbf14564e674e3cb89b8018208bcacc65",
-      "bytes": 7988
+      "sha256": "c9adc7251514671fa91c2e25fca4db6dda0b907752bb373eb72f8e5504000685",
+      "bytes": 9894
     },
     {
       "path": "modules/genesis-review-gate/SECURITY.md",
@@ -1174,8 +1174,8 @@
     },
     {
       "path": "modules/genesis-routing-metrics/README.md",
-      "sha256": "5ded90c360aafe2b19799a46d2b31f39ee4d549f3453d1ea5078a62831a6d5f5",
-      "bytes": 3342
+      "sha256": "bd607cb8402b7c0509642b6e0b3dd334d474475e3140f644620cfe5b91213d7d",
+      "bytes": 4250
     },
     {
       "path": "modules/genesis-routing-metrics/docs/cover.svg",
@@ -1224,8 +1224,8 @@
     },
     {
       "path": "modules/genesis-source-packets/README.md",
-      "sha256": "80a85255ec64a450d9a75f3429c67823a41622f1c205248a40e1d983c6036efe",
-      "bytes": 3181
+      "sha256": "5df356fad1c265d2368651106cd99eaa2439f856a412d4782a60bf68e149a012",
+      "bytes": 4140
     },
     {
       "path": "modules/genesis-source-packets/docs/cover.svg",
@@ -1279,8 +1279,8 @@
     },
     {
       "path": "modules/genesis-task-adaptation/README.md",
-      "sha256": "a9e45f9a6f8e84572e420c6f5b12c06f089f8784efc0ba46da447f2c4ada8af6",
-      "bytes": 7103
+      "sha256": "fcee5cfaab3b2249dbf48aa19a3199fb67c7ba48397f09d1f852b69764d8f88d",
+      "bytes": 8819
     },
     {
       "path": "modules/genesis-task-adaptation/SECURITY.md",
@@ -1349,7 +1349,7 @@
     },
     {
       "path": "modules/genesis-task-context/FILES.json",
-      "sha256": "1400fd059a0573a504387e7d16f167e63cbf8bad72df801fa2f1a72f3c706e1f",
+      "sha256": "d7a5b87adc006c11dd81749a3151561d072a38af4ef50268434628fdc530908f",
       "bytes": 2560
     },
     {
@@ -1364,8 +1364,8 @@
     },
     {
       "path": "modules/genesis-task-context/README.md",
-      "sha256": "27e6fd63fe2eefa4b82ba96d9d2981f3854485d0c145c465e2b51d5ba22db50a",
-      "bytes": 2363
+      "sha256": "d034a1699a0c1752ab38cdb83f419f5157cec548515efe9426d7fa18904c793b",
+      "bytes": 4190
     },
     {
       "path": "modules/genesis-task-context/SOURCE-MANIFEST.json",
@@ -1444,8 +1444,8 @@
     },
     {
       "path": "modules/genesis-task-ledger/README.md",
-      "sha256": "d6fb308b4a8a3c4e24cc525956b98bb6cafa685ea5a2721face1ae4328bf4aef",
-      "bytes": 6970
+      "sha256": "4b85669db7d4e9adf55c101e1acec04e797c1fdc7ac04f301df0bb96fcfbaa27",
+      "bytes": 8704
     },
     {
       "path": "modules/genesis-task-ledger/SECURITY.md",
@@ -1514,7 +1514,7 @@
     },
     {
       "path": "modules/genesis-verified-reuse/FILES.json",
-      "sha256": "9eb938aa0a9eb8fe5e1f27d6f2a5f7d7061a29c73991096e98a4c5a483437de8",
+      "sha256": "f102cd83176f257fe4fba6ac198f616039a1d2fa63570a8576c26983bca2a955",
       "bytes": 2566
     },
     {
@@ -1529,8 +1529,8 @@
     },
     {
       "path": "modules/genesis-verified-reuse/README.md",
-      "sha256": "2dc52460d4015d1e526f286bc26fa825f5474afb17d36e2f992cbf845f643fc4",
-      "bytes": 2481
+      "sha256": "c838c1c98354647b84d6cca5b1f02685a8c37e9d40097ab6948958a2a5b8cb4e",
+      "bytes": 4385
     },
     {
       "path": "modules/genesis-verified-reuse/SOURCE-MANIFEST.json",
@@ -1609,8 +1609,8 @@
     },
     {
       "path": "modules/genesis-worker-router/README.md",
-      "sha256": "8816378a159b0dd83c964d97f0c033ebd53a544092846a40d5eabfef1bcc2c74",
-      "bytes": 7022
+      "sha256": "c956b2e194e408c62f7a58234803e41d73de65e7fb34139b013f480c69cc194a",
+      "bytes": 8786
     },
     {
       "path": "modules/genesis-worker-router/SECURITY.md",
@@ -1696,6 +1696,26 @@
       "path": "test/task-controls.test.cjs",
       "sha256": "c6b1d2db28f3ea7466ff97d10dace2de7c3d6442524f64cd6e30a7e605f29ab9",
       "bytes": 845
+    },
+    {
+      "path": "COMPONENTS.md",
+      "sha256": "6252193dbc82e6f1ade4a8c1c6d033be73795b80741c2ee33a01d6ebfaf7dc2f",
+      "bytes": 5968
+    },
+    {
+      "path": "MIGRATION.md",
+      "sha256": "04d25d098d95a9da0be5a202037ef0c9b719262932d4386e3f2e4730fa1adcba",
+      "bytes": 3613
+    },
+    {
+      "path": "TOOLS.md",
+      "sha256": "5219c075d612c141a6c7610b2a3434ac512ecff39d9593ab35c52a99cc777a8a",
+      "bytes": 7248
+    },
+    {
+      "path": "WORKFLOWS.md",
+      "sha256": "128ce07591574fa4cd484b211b9ea88252946de07dc30f237c1153b02bb1a266",
+      "bytes": 6129
     }
   ]
 }

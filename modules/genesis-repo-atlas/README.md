@@ -2,13 +2,42 @@
 
 # Genesis Repo Atlas
 
-Scan explicit repository roots into a bounded metadata census, record links without traversing them, and optionally check caller-named registry, pointer, and license paths for contained provenance.
+Get a **file inventory** for the project folders you choose. A release maintainer can check what is present and which links were skipped without reading every source file.
 
 **Explicit roots.** **Symlink-aware traversal.** **Metadata-only results.**
 
 [Problem and fit](#problem-and-fit) · [Workflow](#workflow) · [Quickstart](#quickstart) · [API](#api) · [Limits](#limits-and-boundaries) · [Verification](#verification) · [Related projects](#related-projects)
 
 [![Node >=20](https://img.shields.io/badge/node-%3E=20-339933.svg)](https://nodejs.org/) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+## What is actually in these project folders?
+
+The demo creates a temporary folder with `README.md`. If your system allows it, the demo also creates a link to that file. The scan counts the file and records the skipped link without following it, so the result can vary by machine.
+
+- **Prepare a download** — Check whether a named license and the files referenced by a release list are present inside the intended folder.
+- **Inspect a large project** — Set a limit on entries or the size of the inventory. Check the coverage information before treating the list as complete.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. Compare `counts` with `skippedSymlinks` and the coverage note in the [offline example](examples/demo.cjs).
+
+A listing tells you which paths exist. Read the actual license and source separately before deciding whether to publish.
+
+## Plan a handoff across two projects that share a folder layout
+
+Paste two folder listings into chat and both may contain `docs/setup.md`. A combined checklist can quietly collapse two different guides into one item.
+
+**Worked example** — Scan two small project roots, each with its own `docs/setup.md`. Keep the results grouped by root identifier. Find both relative paths and compare the recorded byte sizes. Then repeat with an entry limit too small for the combined tree. Check `truncated` before estimating how many files the new maintainer must review.
+
+**What you gain** — You can assign both guides to a reviewer and tell whether the list is complete enough for planning. Matching names or sizes alone cannot establish identical content.
+
+**When to keep it simple** — Use a file browser for one small folder. The inventory provides metadata and cannot assess the accuracy of either guide.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+Scan explicit repository roots into a bounded metadata census, record links without traversing them, and optionally check caller-named registry, pointer, and license paths for contained provenance.
+
+</details>
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/flow-compact.svg">
@@ -41,8 +70,7 @@ The diagram represents `scan`: each explicit root is resolved as a real director
 The repository has no runtime dependencies. Node 20 or newer is required.
 
 ```sh
-git clone https://github.com/your-organization/genesis-repo-atlas.git
-cd genesis-repo-atlas
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -104,9 +132,8 @@ The tests cover link skipping, root containment, output truncation, bounded JSON
 
 ## Related projects
 
-- [genesis-night-research](https://github.com/your-organization/genesis-night-research) produces bounded, unverified research candidates.
-- [genesis-review-gate](https://github.com/your-organization/genesis-review-gate) validates injected review findings and refutations.
-- [genesis-suite](https://github.com/your-organization/genesis-suite) groups the public Genesis components.
+- **genesis-night-research** produces bounded, unverified research candidates.
+- **genesis-review-gate** validates injected review findings and refutations.
+- **genesis-suite** groups the public Genesis components.
 
 See [examples/demo.cjs](examples/demo.cjs), [index.cjs](index.cjs), and [test/repo-atlas.test.cjs](test/repo-atlas.test.cjs) for the runnable example and executable contract.
-

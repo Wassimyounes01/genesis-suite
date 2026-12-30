@@ -4,11 +4,40 @@
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
 
-`genesis-task-ledger` turns a preregistered task into a durable acceptance record. It binds every criterion to a passing check, verifies each artifact against its current SHA256, and requires a distinct configured reviewer to accept the exact check and artifact digests before the outcome is accepted. A task can earn one deduplicated credit; later receipts remain evidence without minting another credit.
+Keep a durable answer to **which version passed, who reviewed it and what was checked**. Recording the same successful task twice still counts as one completed task.
 
 **Immutable task contracts.** **Current artifact evidence.** **Durable reviewed outcomes.**
 
 [Use cases](#use-cases) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [API](#api) · [Comparison](#comparison) · [Limitations](#limitations) · [Related components](#related-components)
+
+## Is this the same file the reviewer approved?
+
+The demo requires `result.json` to contain valid JSON. It supplies a passing check and a separate review for that exact file. If someone edits the file later, evaluating the task again flags the old evidence as stale.
+
+- **Approve a handoff** — Write down each requirement first. Match every one to a passing check and a review of the same files before accepting delivery.
+- **Count finished work** — Keep results from repeated runs while giving a task credit only once. Retries no longer inflate the completion count.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and find `accepted` and `credited` in the output. The [tests](test/ledger.test.cjs) show what happens after a replay or a file change.
+
+The demo supplies sample test and reviewer records. A real workflow needs trustworthy checks and a reviewer independent of the worker.
+
+## Keep a retried status update from counting the same task twice
+
+A chat bot posts “catalog exported” twice after a temporary connection failure. Counting messages makes the team’s daily report show two completed exports.
+
+**Worked example** — Register one export task with a row-count check. Record the passing result, current file evidence and independent acceptance. Submit exactly the same reviewed result again before it expires. The second response should show `duplicate` as true and `credited` as false. Inspect the task record to confirm that only one completion received credit.
+
+**What you gain** — You can safely reconcile a repeated notification against one task ID. Reevaluate the task if the catalog changes before delivery.
+
+**When to keep it simple** — For a single export you watch personally, a checklist may suffice. The ledger needs trustworthy evidence and an independent review process.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+`genesis-task-ledger` turns a preregistered task into a durable acceptance record. It binds every criterion to a passing check, verifies each artifact against its current SHA256, and requires a distinct configured reviewer to accept the exact check and artifact digests before the outcome is accepted. A task can earn one deduplicated credit; later receipts remain evidence without minting another credit.
+
+</details>
 
 ## Use cases
 
@@ -32,8 +61,7 @@ The diagram shows evidence moving through the ledger. The arrows describe the ch
 ## Quickstart
 
 ```sh
-git clone https://github.com/your-organization/genesis-task-ledger.git
-cd genesis-task-ledger
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -91,8 +119,8 @@ The test suite exercises fresh acceptance and reload, duplicate credit, stale an
 
 ## Related components
 
-- [genesis-plan-graph](https://github.com/your-organization/genesis-plan-graph) validates dependencies and selects a capacity-bounded ready wave.
-- [genesis-task-adaptation](https://github.com/your-organization/genesis-task-adaptation) records feedback and durable recheck requirements.
-- [genesis-context-graph](https://github.com/your-organization/genesis-context-graph) matches current, source-backed context cards.
-- [genesis-worker-router](https://github.com/your-organization/genesis-worker-router) routes injected providers under deadlines and caps.
-- [genesis-suite](https://github.com/your-organization/genesis-suite) integrates the public modules.
+- **genesis-plan-graph** validates dependencies and selects a capacity-bounded ready wave.
+- **genesis-task-adaptation** records feedback and durable recheck requirements.
+- **genesis-context-graph** matches current, source-backed context cards.
+- **genesis-worker-router** routes injected providers under deadlines and caps.
+- **genesis-suite** integrates the public modules.

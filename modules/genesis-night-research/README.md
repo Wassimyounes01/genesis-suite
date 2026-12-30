@@ -2,13 +2,42 @@
 
 # Genesis Night Research
 
-Run one small, timezone-aware research pass during a defined night window, prevent dispatch when the caller reports a pause or active gaming, and leave a bounded report for later human or independent validation.
+Give an existing research assistant **one small overnight assignment** during hours you choose. A morning report lists possible sources for a person to verify.
 
 **Time-window gating.** **One worker pass at a time.** **Unverified evidence stays unpromoted.**
 
 [Problem and fit](#problem-and-fit) · [Workflow](#workflow) · [Quickstart](#quickstart) · [API](#api) · [Limits](#limits-and-boundaries) · [Verification](#verification) · [Related projects](#related-projects)
 
 [![Node >=20](https://img.shields.io/badge/node-%3E=20-339933.svg)](https://nodejs.org/) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+## Is this a verified finding or a lead to follow up?
+
+The demo simulates 10 p.m. in New York, inside a 9 p.m. to 8 a.m. window. A local stand-in returns one sample link. The result says `candidate-awaiting-source-validation`, so a reader knows the claim still needs checking.
+
+- **Prepare a reading list** — Ask your worker to find a few sources on one question. Check the links and claims in the morning before citing them.
+- **Protect quiet hours** — Pass in a pause or gaming signal from your app. That prevents a new assignment from starting while the machine is in use.
+
+> [!TIP]
+> Run `node examples/demo.cjs` at any hour. The [offline demo](examples/demo.cjs) supplies the time and response, so it needs no live research service.
+
+Your app schedules the run, supplies the worker and reports whether the machine is available. Run it again only when you want another pass.
+
+## Collect two references without letting a background job run through the day
+
+Leaving a research request in an ordinary chat gives you an answer when the chat runs. A scheduled script also needs rules for pausing work and limiting what lands in the morning queue.
+
+**Worked example** — Give your research worker a question about testing accessible charts. During the allowed window, pause the job and request a pass. Check that no worker runs. Resume it and request a fresh pass with two candidate references. Open the report and verify that both links await validation and that no recommendation was promoted.
+
+**What you gain** — You can review a bounded list of leads and confirm that the pause worked before relying on the schedule.
+
+**When to keep it simple** — For an immediate lookup, use a normal search. You supply the worker, scheduling and source verification.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+Run one small, timezone-aware research pass during a defined night window, prevent dispatch when the caller reports a pause or active gaming, and leave a bounded report for later human or independent validation.
+
+</details>
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/flow-compact.svg">
@@ -43,8 +72,7 @@ The worker is deliberately injected. It receives `{ passId, question, maxSources
 The repository has no runtime dependencies. Node 20 or newer is required.
 
 ```sh
-git clone https://github.com/your-organization/genesis-night-research.git
-cd genesis-night-research
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -106,9 +134,8 @@ The tests exercise daylight-saving-aware window calculation, closed gates, malfo
 
 ## Related projects
 
-- [genesis-repo-atlas](https://github.com/your-organization/genesis-repo-atlas) records bounded repository metadata and provenance checks.
-- [genesis-review-gate](https://github.com/your-organization/genesis-review-gate) turns an injected review adapter into a strict acceptance receipt.
-- [genesis-suite](https://github.com/your-organization/genesis-suite) groups the public Genesis components.
+- **genesis-repo-atlas** records bounded repository metadata and provenance checks.
+- **genesis-review-gate** turns an injected review adapter into a strict acceptance receipt.
+- **genesis-suite** groups the public Genesis components.
 
 See [examples/demo.cjs](examples/demo.cjs), [index.cjs](index.cjs), and [test/night-research.test.cjs](test/night-research.test.cjs) for the runnable demonstration and executable contract.
-

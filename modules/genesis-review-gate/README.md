@@ -2,13 +2,42 @@
 
 # Genesis Review Gate
 
-Turn an injected `find`/`refute` adapter into a bounded review receipt with an explicit artifact identifier. The gate keeps provider errors, malformed or partial output, cancellation, deadlines, and size limits visible as `incomplete` evidence.
+Help your team tell **a finished review from an interrupted one**. Review Gate records each concern and requires an explanation for dismissing it before reporting the review as complete.
 
 **Strict finding schemas.** **One shared deadline.** **Complete only after every refutation.**
 
 [Problem and fit](#problem-and-fit) · [Workflow](#workflow) · [Quickstart](#quickstart) · [API](#api) · [Limits](#limits-and-boundaries) · [Verification](#verification) · [Related projects](#related-projects)
 
 [![Node >=20](https://img.shields.io/badge/node-%3E=20-339933.svg)](https://nodejs.org/) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+## Did the review finish or just stop?
+
+Suppose a reviewer says a report is missing its total. A second check points to the exact row containing the total and explains the false alarm. With no other concerns, that review can finish. If the second check times out or the total really is missing, the result stays `incomplete`.
+
+- **Review generated reports** — Keep a record of why each concern was dismissed so an editor can inspect the reasoning later.
+- **Handle a failed review service** — Route a partial reply or an expired request back for another look. An empty response cannot quietly count as a successful inspection.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. Match the `finding` to its `refutation`, then compare the [unresolved and timed-out cases](test/review-gate.test.cjs).
+
+Your own review functions find and challenge concerns. A complete record still depends on the quality of their reasoning.
+
+## Keep a second objection visible after the first one is resolved
+
+A reviewer in a chat flags two issues in a timetable. An assistant answers the easy objection first, and the next person may read that reply as approval of the entire timetable.
+
+**Worked example** — Have the review adapter flag a missing time zone and a possible duplicate departure. Supply a valid explanation pointing to the time zone in the header, then let the second check time out. Inspect the returned findings. The first should retain its explanation, the second should remain unresolved and the overall result should be `incomplete`.
+
+**What you gain** — The next reviewer can see exactly where to resume. Run both checks again and inspect each explanation before accepting the timetable.
+
+**When to keep it simple** — A direct read works for a small notice. The gate tracks completeness and relies on the quality of the review you supply.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+Turn an injected `find`/`refute` adapter into a bounded review receipt with an explicit artifact identifier. The gate keeps provider errors, malformed or partial output, cancellation, deadlines, and size limits visible as `incomplete` evidence.
+
+</details>
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/flow-compact.svg">
@@ -41,8 +70,7 @@ The diagram shows the two-stage workflow. `reviewArtifact` validates the artifac
 The repository has no runtime dependencies. Node 20 or newer is required.
 
 ```sh
-git clone https://github.com/your-organization/genesis-review-gate.git
-cd genesis-review-gate
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -107,9 +135,8 @@ The tests cover complete refutations, provider failure, unresolved findings, unk
 
 ## Related projects
 
-- [genesis-charter-lab](https://github.com/your-organization/genesis-charter-lab) evaluates public role text through preregistered evidence.
-- [genesis-prompt-kit](https://github.com/your-organization/genesis-prompt-kit) packages bounded prompt inputs.
-- [genesis-suite](https://github.com/your-organization/genesis-suite) groups the public Genesis components.
+- **genesis-charter-lab** evaluates public role text through preregistered evidence.
+- **genesis-prompt-kit** packages bounded prompt inputs.
+- **genesis-suite** groups the public Genesis components.
 
 See [examples/demo.cjs](examples/demo.cjs), [index.cjs](index.cjs), and [test/review-gate.test.cjs](test/review-gate.test.cjs) for the runnable example and executable contract.
-

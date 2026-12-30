@@ -4,11 +4,40 @@
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
 
-`genesis-plan-graph` keeps a bounded workflow plan executable. It validates dependency references, cycles, depth, and workspace-relative ownership, then returns the dependency-ready work that fits configured capacity without overlapping writes. It describes a safe wave for the caller to run; it does not start workers or claim that a worker obeyed its declaration.
+See **which tasks can run together** without starting work too soon or asking two people to edit the same files. Give the planner each task’s prerequisites and the paths it can change.
 
 **Explicit dependencies.** **Declared write ownership.** **Deterministic ready waves.**
 
 [Use cases](#use-cases) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [API](#api) · [Comparison](#comparison) · [Limitations](#limitations) · [Related components](#related-components)
+
+## Why is the second worker still waiting?
+
+The example has room for two workers, but only `spec` can start. Once the specification is ready, `code` becomes available. Review waits for the implementation, even if a second worker is idle.
+
+- **Split a build** — Let one person work on documentation while another edits unrelated source files. Keep a task that owns `src/` apart from one editing `src/index.cjs`.
+- **Catch a dead end** — If the draft depends on the review and the review depends on the draft, validation catches the loop before anyone waits on it.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and compare `firstWave` with `afterSpec`. Follow the three `dependsOn` lists in the [plan](examples/demo.cjs).
+
+The tool proposes ready tasks. Your scheduler starts the work and enforces the declared file boundaries.
+
+## Let the help writer start while two app changes wait their turn
+
+An AI project plan can assign three independent tickets to three workers. Two tickets might still overwrite the same page because their descriptions sound unrelated.
+
+**Worked example** — Give the planner three ready tasks and room for three workers. One owns the `checkout` folder, one owns `checkout/button.css`, and the third owns `help/payment.md`. Inspect the first group. The help task can run alongside one checkout task. The other checkout edit must wait because its file sits inside the first task’s folder.
+
+**What you gain** — Mark the first checkout task complete and request the next group. The waiting edit becomes eligible without delaying the help article.
+
+**When to keep it simple** — One person making a small edit can work in sequence. The planner relies on declared paths and does not lock files.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+`genesis-plan-graph` keeps a bounded workflow plan executable. It validates dependency references, cycles, depth, and workspace-relative ownership, then returns the dependency-ready work that fits configured capacity without overlapping writes. It describes a safe wave for the caller to run; it does not start workers or claim that a worker obeyed its declaration.
+
+</details>
 
 ## Use cases
 
@@ -32,8 +61,7 @@ Each node has an ID, task label, `dependsOn` IDs, and `owns` paths. Write nodes 
 ## Quickstart
 
 ```sh
-git clone https://github.com/your-organization/genesis-plan-graph.git
-cd genesis-plan-graph
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -79,8 +107,8 @@ The tests cover dependency-ready selection, disjoint ownership, cycles, missing 
 
 ## Related components
 
-- [genesis-task-ledger](https://github.com/your-organization/genesis-task-ledger) records criterion-bound checks and reviewed artifacts.
-- [genesis-task-adaptation](https://github.com/your-organization/genesis-task-adaptation) turns feedback into explicit revisions and rechecks.
-- [genesis-context-graph](https://github.com/your-organization/genesis-context-graph) finds current source-backed attributes for a target task.
-- [genesis-worker-router](https://github.com/your-organization/genesis-worker-router) applies deadlines, retries, account caps, and concurrency limits to injected providers.
-- [genesis-suite](https://github.com/your-organization/genesis-suite) integrates the public modules.
+- **genesis-task-ledger** records criterion-bound checks and reviewed artifacts.
+- **genesis-task-adaptation** turns feedback into explicit revisions and rechecks.
+- **genesis-context-graph** finds current source-backed attributes for a target task.
+- **genesis-worker-router** applies deadlines, retries, account caps, and concurrency limits to injected providers.
+- **genesis-suite** integrates the public modules.

@@ -2,7 +2,7 @@
 
 # Evidence Collector
 
-Turn scattered receipts into a reviewable completion record.
+Check whether a file, its test results and its reviewer’s decision **all describe the same version**. A missing review or a changed file leaves a visible gap before handoff.
 
 **Node.js 20+ · Built-in modules only · MIT · No daemon or model account required**
 
@@ -10,23 +10,32 @@ Turn scattered receipts into a reviewable completion record.
 
 ## Why use it
 
-Tests, artifacts and review live in different files. Assemble their exact identities without turning a success flag into proof.
+### Do the file, test and review belong together?
 
-Use it for: **Task completion, CI evidence aggregation and audit preparation.**
+In the example, `code.cjs` exports `42`. A record says two checks passed, and a reviewer approved that file. Edit the code after those checks and the previous records no longer establish that today’s file is ready.
 
-| A common starting point | This system adds | Why that helps |
-| --- | --- | --- |
-| Implicit assumptions and scattered state | An explicit, bounded input contract | You can inspect what was actually considered |
-| A success flag | A structured result with gaps and failure cases | Missing evidence remains visible |
-| A one-time example | Runnable positive and negative fixtures | You can test the behavior before adopting it |
+- **Hand off a finished task** — Collect the reviewed files and matching proof for each requirement. A teammate can see which parts still lack an acceptance check.
+- **Investigate a green build** — Check how many tests actually ran. An exit code of zero with no tests counted cannot satisfy a required check.
 
-This is a small library you integrate into your application. It is useful when this particular control is missing; it does not replace your existing agent, CI or business policy. These are design differences, not benchmark claims of superiority.
+> [!TIP]
+> Run `node examples/demo.cjs` to exercise the [sample records](test/index.test.cjs). Compare the complete case with the missing-review and changed-file cases.
+
+Your test runner and reviewer produce the evidence. The collector checks consistency, so the people and systems issuing the records still matter.
+
+## Check a translation handoff before the file goes to print
+
+A chat transcript may contain both “spelling passed” and “review approved” while leaving the reviewer unsure whether anyone checked the placeholders used for customer names.
+
+**Worked example** — Declare spelling and placeholder preservation as separate acceptance criteria for `labels.json`. Supply the current file, a passing spelling record and a review that covers only that record. The collector should report missing criteria and return no completed outcome. Run the placeholder check, then have a separate reviewer approve the file and both check records together.
+
+**What you gain** — Inspect `failures` before and after. A complete bundle makes it possible to tell exactly which checks support this translation.
+
+**When to keep it simple** — For a private draft, a manual read may suffice. The collector relies on records and reviewer identity supplied by your workflow.
 
 ## Quickstart
 
 ```sh
-git clone https://github.com/your-organization/genesis-evidence-collector.git
-cd genesis-evidence-collector
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -54,7 +63,7 @@ The tests document valid contracts, stale evidence, missing fields and failure b
 2. **Check current bytes.**
 3. **Assemble outcome.**
 
-Use this module independently or find it in the [Genesis Suite](https://github.com/your-organization/genesis-suite). The suite connects planning, bounded workers, adaptation and evidence. Operational orchestration remains the responsibility of the host application.
+Use this module independently or find it in the **Genesis Suite**. The suite connects planning, bounded workers, adaptation and evidence. Operational orchestration remains the responsibility of the host application.
 
 ## Limits
 

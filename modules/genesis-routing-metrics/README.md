@@ -2,7 +2,7 @@
 
 # Routing Metrics
 
-Compare worker strategies without hiding missing costs.
+Find out what a finished AI task costs **including failed attempts, retries and rework**. Compare two ways of handling the same job without treating missing costs as free.
 
 **Node.js 20+ · Built-in modules only · MIT · No daemon or model account required**
 
@@ -10,23 +10,32 @@ Compare worker strategies without hiding missing costs.
 
 ## Why use it
 
-A cheap call can become expensive after retries or rework. Compare complete matched task histories and preserve unknown values.
+### Which route costs less once you count retries?
 
-Use it for: **Worker selection experiments, retry analysis and token-cost baselines.**
+In a sample test, a failed attempt costs `$2`, a retry `$3`, rework `$1` and overhead `$0.50`. The full run costs **`$6.50`**, compared with `$3.25` for the other route. Looking only at the successful `$3` retry would reverse the decision.
 
-| A common starting point | This system adds | Why that helps |
-| --- | --- | --- |
-| Implicit assumptions and scattered state | An explicit, bounded input contract | You can inspect what was actually considered |
-| A success flag | A structured result with gaps and failure cases | Missing evidence remains visible |
-| A one-time example | Runnable positive and negative fixtures | You can test the behavior before adopting it |
+- **Choose a worker** — Compare routes on the same task with the same requirements. This keeps a run with an easier assignment from winning on price alone.
+- **Check usage records** — Look for unknown totals before preparing a budget. A recorded subtotal can explain part of the bill while you track down missing attempts.
 
-This is a small library you integrate into your application. It is useful when this particular control is missing; it does not replace your existing agent, CI or business policy. These are design differences, not benchmark claims of superiority.
+> [!TIP]
+> Read the [first cost comparison](test/index.test.cjs), then run `node examples/demo.cjs` to see why an incomplete history leaves `attemptCount` unknown.
+
+The prices above are invented test inputs. Your application supplies attempt histories and decides where to send the next job.
+
+## Compare the wait for a finished image description
+
+A chat dashboard may show the duration of the final answer. For an accessibility editor waiting on a caption, time spent on a failed first attempt matters too.
+
+**Worked example** — Record a complete, sequential run where the first route fails after 900 ms and its retry succeeds in 400 ms. The second route succeeds in 800 ms on the same task. In the paired report, compare total `latencyMs` for the runs. Expect 1,300 ms versus 800 ms. Set the first duration to `null` and the affected total should become unknown.
+
+**What you gain** — The team can distinguish a quick retry from a shorter overall wait. Compare caption accuracy separately before changing defaults.
+
+**When to keep it simple** — A stopwatch can suffice for a single attempt. Summing durations does not measure wall time when calls overlap.
 
 ## Quickstart
 
 ```sh
-git clone https://github.com/your-organization/genesis-routing-metrics.git
-cd genesis-routing-metrics
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -51,7 +60,7 @@ The tests document valid contracts, stale evidence, missing fields and failure b
 2. **Match contracts.**
 3. **Compare outcomes.**
 
-Use this module independently or find it in the [Genesis Suite](https://github.com/your-organization/genesis-suite). The suite connects planning, bounded workers, adaptation and evidence. Operational orchestration remains the responsibility of the host application.
+Use this module independently or find it in the **Genesis Suite**. The suite connects planning, bounded workers, adaptation and evidence. Operational orchestration remains the responsibility of the host application.
 
 ## Limits
 

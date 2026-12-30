@@ -2,15 +2,37 @@
 
 # Batch Drafts
 
-Share context across independent reviews in one bounded prompt.
+Combine **two to four independent code reviews** into one prompt. A team reviewing several functions in the same file can share the source while keeping each answer tied to the right question.
 
 **CommonJS · Built-in modules only · Node.js 22.23.2 / 24.14.0 · MIT**
+
+## Can two reviewers share a file without mixing up their answers?
+
+One reviewer needs to describe `first()` and another needs `second()`. The [sample file](examples/source.cjs) contains both. The demo reads it once, prepares two questions and validates separate answers quoting `return 1` and `return 2`.
+
+- **Review a small change** — Ask one question per changed function and require a matching line quote, so a correct answer about one function cannot stand in for the other.
+- **Check the reply** — Match each returned answer to its task ID. Spot a missing result before passing a batch to a human reviewer.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. Look for `tasks` equal to `2`, `sourceReads` equal to `1` and `accepted` set to `false`.
+
+All tasks must use the same worker settings and be answerable independently. The demo simulates replies and leaves approval to a fresh review.
+
+## Check both halves of a ticket refund
+
+Ask a chat assistant to review two refund functions in one message and it might explain the eligibility rule twice while overlooking the amount returned.
+
+**Worked example** — Give `compileBatch` two review questions about a fictional ticket shop. Limit `eligible` to lines 8–12 and `amount` to lines 20–24 of the same file. Ask whether a cancelled ticket qualifies and whether the fee is returned. Try validating two `safe` verdicts that both quote line 10. The amount answer fails because its evidence falls outside its assigned lines.
+
+**What you gain** — Each answer needs its own evidence. Correct the second quote and check that both IDs appear exactly once before reviewing the reasoning.
+
+**When to keep it simple** — For one question, paste the function directly. A valid quote still needs a human to judge what it proves.
 
 ## Use it when
 
 Two to four static source-review drafts on the same declared worker configuration.
 
-The API takes an explicit, bounded contract and returns inspectable results. It runs locally as part of your application. No provider account, daemon, or dependency installation is required.
+The library runs locally with the Node.js versions listed above. No model account or background service is required.
 
 ## Start locally
 

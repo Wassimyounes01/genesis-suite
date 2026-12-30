@@ -2,7 +2,7 @@
 
 # Regression Memory
 
-Keep the failure that taught you how to fix it.
+Keep a reproducible record of **what broke and how the team proved the fix**. If a later edit makes that proof stale, reviewers can reopen the issue.
 
 **Node.js 22.23.2 / 24.14.0 · Built-in modules only · MIT · No daemon or model account required**
 
@@ -10,23 +10,32 @@ Keep the failure that taught you how to fix it.
 
 ## Why use it
 
-A fix passes once, then a later edit weakens its test or changes the artifact. Retain the original failure and reopen stale resolutions.
+### Can you prove an old bug stayed fixed?
 
-Use it for: **Reproducible defects, recurring integration failures and regression review.**
+A sample module returns `0` when its test expects `1`. The example preserves the failed run, changes the module to return `1` and runs the same checks again. If someone removes the saved proof, the issue can reopen.
 
-| A common starting point | This system adds | Why that helps |
-| --- | --- | --- |
-| Implicit assumptions and scattered state | An explicit, bounded input contract | You can inspect what was actually considered |
-| A success flag | A structured result with gaps and failure cases | Missing evidence remains visible |
-| A one-time example | Runnable positive and negative fixtures | You can test the behavior before adopting it |
+- **Hand off a tricky bug** — Give the next developer the original failing test, command and result so they can reproduce the exact problem.
+- **Review a proposed fix** — Compare the passing run with the original test. Catch an apparent success caused by dropping a check or changing what it expects.
 
-This is a small library you integrate into your application. It is useful when this particular control is missing; it does not replace your existing agent, CI or business policy. These are design differences, not benchmark claims of superiority.
+> [!TIP]
+> Run `node examples/demo.cjs`. Read the named test results for a confirmed fix and a reopened resolution in the [worked cases](test/index.test.cjs).
+
+Keep the original files and test results available. A missing record calls for another check and does not by itself mean the bug returned.
+
+## Prove a weekend booking bug stayed fixed
+
+An assistant may report that the booking tests pass after a repair. That result is difficult to trust if the failing weekend test quietly disappeared during the edit.
+
+**Worked example** — Capture a failing test where the app rejects a valid Saturday reservation alongside a passing weekday test. Record the failing run, repair the scheduling code and rerun the same test file. Supply the new passing run to `resolveRegression`. For a second trial, delete the Saturday assertion from a copy of the test and submit that run instead. The changed test cannot close the original issue.
+
+**What you gain** — The reviewer can compare the original failure and new result against the same test. A weaker test needs a new contract.
+
+**When to keep it simple** — Use your regular test runner for a quick local fix. Preserving this history requires compatible test records from both runs.
 
 ## Quickstart
 
 ```sh
-git clone https://github.com/your-organization/genesis-regression-memory.git
-cd genesis-regression-memory
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -54,7 +63,7 @@ The tests document valid contracts, stale evidence, missing fields and failure b
 2. **Retain the test.**
 3. **Verify or reopen.**
 
-Use this module independently or find it in the [Genesis Suite](https://github.com/your-organization/genesis-suite). The suite connects planning, bounded workers, adaptation and evidence. Operational orchestration remains the responsibility of the host application.
+Use this module independently or find it in the **Genesis Suite**. The suite connects planning, bounded workers, adaptation and evidence. Operational orchestration remains the responsibility of the host application.
 
 ## Limits
 

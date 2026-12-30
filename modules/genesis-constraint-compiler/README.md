@@ -2,15 +2,37 @@
 
 # Constraint Compiler
 
-Turn explicit task effects into concrete review checks.
+Turn a list of actions a task will take into a **review checklist**. Each rule explains what must hold, how it can go wrong and what to test.
 
 **CommonJS · Built-in modules only · Node.js 22.23.2 / 24.14.0 · MIT**
+
+## Which check would catch an outdated approval?
+
+Imagine a report passed review on Monday and someone edited it on Tuesday. For a source review the compiler suggests `reject-stale-byte-proof`. The suggested test changes the file and checks that Monday’s result can no longer approve it.
+
+- **Prepare a release** — Declare that the task packages files. Ask the reviewer to check the approved files and look for private material before sharing.
+- **Review an AI request** — Declare a call to a model. Include the entire request in its size check and flag any missing usage figures before comparing costs.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. Find `reject-stale-byte-proof` in the output and follow its rule, counterexample and test.
+
+The compiler suggests checks. Your team still needs to run them and resolve any gaps in the declared actions.
+
+## Catch the green build that ran zero tests
+
+A chat assistant reading a successful command exit can describe the build as passing even if a misspelled filter skipped every relevant check.
+
+**Worked example** — Declare the `execution-receipt` effect when preparing the review checklist for a test runner. Look for `reject-vacuous-success`. Use the suggested check to try a run with zero assertions and another with only skipped tests. Your runner should decline both as evidence. Then run the two required tests and compare the count with the expected two.
+
+**What you gain** — The reviewer gets a reproducible way to distinguish a command that finished from a test suite that covered the change.
+
+**When to keep it simple** — If your runner already enforces these cases, keep that check. The compiler proposes tests and leaves execution to your team.
 
 ## Use it when
 
 Teaching a worker a narrow invariant and its counterexample before a review.
 
-The API takes an explicit, bounded contract and returns inspectable results. It runs locally as part of your application. No provider account, daemon, or dependency installation is required.
+The library runs locally with the Node.js versions listed above. No model account or background service is required.
 
 ## Start locally
 

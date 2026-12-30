@@ -4,11 +4,40 @@
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
 
-`genesis-task-adaptation` records bounded evidence checkpoints and makes a plan change explicit. A checkpoint is tied to a registered plan hash, a proposed revision can be accepted or rejected with an actor and reason, source-backed acceptance requires a caller-provided revalidation hook, and accepted changes that request a recheck remain pending until newer evidence clears them.
+Keep track of **what must be checked again** when a requirement changes or a test fails. Record who approved the change and why the original result needs another look.
 
 **Plan-bound revisions.** **Durable recheck requirements.** **Explicit evidence gates.**
 
 [Use cases](#use-cases) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [API](#api) · [Comparison](#comparison) · [Limitations](#limitations) · [Related components](#related-components)
+
+## Was the correction actually checked?
+
+A check fails and the team agrees to rerun it. The demo records that decision as `accepted`, yet `recheck required` is still true. Only a later result that passes the supplied validation clears the reminder.
+
+- **Track a correction** — Attach a revised requirement to the affected task. The next person can see the reason for the change without searching a chat transcript.
+- **Recover after a restart** — Reload outstanding checks and their decision history. A repeated notification with the same event ID can be recognized without opening a second revision.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. In the [example](examples/demo.cjs), compare the decision to accept the revision with the later call to `markRechecked`.
+
+Your application performs the work and validates the new evidence. Accepting a proposed change records the decision only.
+
+## Recheck the shipping threshold after a last-minute policy change
+
+A chat assistant can acknowledge that free shipping now starts at 40 instead of 50 while a test result from yesterday still describes the old threshold.
+
+**Worked example** — Record a revision requiring the checkout task to be retested. Include who accepted the change and why. Try clearing the reminder with a record from before the decision. The store should reject the earlier sequence. Test orders at 39.99 and 40, then provide the newer result through your evidence validator. Check that `recheckRequired` clears for this task.
+
+**What you gain** — The team can see whether the latest rule actually reached the test stage. A new accepted change can reopen the requirement.
+
+**When to keep it simple** — For a private note, a manual reminder may be enough. You supply the tests and the rule that validates their results.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+`genesis-task-adaptation` records bounded evidence checkpoints and makes a plan change explicit. A checkpoint is tied to a registered plan hash, a proposed revision can be accepted or rejected with an actor and reason, source-backed acceptance requires a caller-provided revalidation hook, and accepted changes that request a recheck remain pending until newer evidence clears them.
+
+</details>
 
 ## Use cases
 
@@ -34,8 +63,7 @@ The flow image shows the state transition: observation becomes a proposed revisi
 ## Quickstart
 
 ```sh
-git clone https://github.com/your-organization/genesis-task-adaptation.git
-cd genesis-task-adaptation
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -95,8 +123,8 @@ The tests cover source-backed acceptance, stale-source rejection, immutable plan
 
 ## Related components
 
-- [genesis-plan-graph](https://github.com/your-organization/genesis-plan-graph) validates the dependency and ownership plan before execution.
-- [genesis-task-ledger](https://github.com/your-organization/genesis-task-ledger) records checked artifacts and independent review.
-- [genesis-context-graph](https://github.com/your-organization/genesis-context-graph) supplies source-backed context candidates and approval evidence.
-- [genesis-worker-router](https://github.com/your-organization/genesis-worker-router) handles bounded provider invocation.
-- [genesis-suite](https://github.com/your-organization/genesis-suite) integrates the public modules.
+- **genesis-plan-graph** validates the dependency and ownership plan before execution.
+- **genesis-task-ledger** records checked artifacts and independent review.
+- **genesis-context-graph** supplies source-backed context candidates and approval evidence.
+- **genesis-worker-router** handles bounded provider invocation.
+- **genesis-suite** integrates the public modules.

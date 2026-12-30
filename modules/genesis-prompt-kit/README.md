@@ -8,9 +8,31 @@ Original operating prompts, role contracts and a strict task schema for develope
 
 **Explicit acceptance · Teachable worker packets · Deterministic rendering**
 
-[![Node 20+](https://img.shields.io/badge/Node.js-20%2B-5FA04E)](https://nodejs.org/) [![MIT](https://img.shields.io/badge/license-MIT-f9a8d4)](LICENSE) [![Checks](https://github.com/your-organization/genesis-prompt-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/your-organization/genesis-prompt-kit/actions)
+[![Node 20+](https://img.shields.io/badge/Node.js-20%2B-5FA04E)](https://nodejs.org/) [![MIT](https://img.shields.io/badge/license-MIT-f9a8d4)](LICENSE)
 
 [Why use it](#why-use-it) · [Quickstart](#quickstart) · [Foundations](docs/FOUNDATIONS.md) · [Design prompt](docs/REPOSITORY-DESIGN-PROMPT.md) · [Limits](#limits)
+
+## What should a reviewer receive with a writing task?
+
+Suppose an editor needs a release summary. Name the change log as the input, `summary.md` as the output and link every release note to a listed change as the acceptance rule. The kit can print that brief with one owner, an attempt limit and a clear point to stop.
+
+- **Standardize recurring work** — Reuse the same brief structure for each release. Change the source file and deadline without losing the quality checks.
+- **Catch missing instructions** — Validate a task before sending it to a model. A missing acceptance test or misspelled field can surface while the brief is still easy to fix.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and look below `--- task ---`. Compare the owner, output and stopping rule with the [short input](examples/demo.cjs).
+
+Rendering produces instructions. A person or a separate application must carry them out and verify the result.
+
+## Give two data imports the same definition of done
+
+A free-form request to clean an inventory file leaves each assistant to decide how to handle missing product IDs. One may invent IDs while another silently drops rows.
+
+**Worked example** — Create a task contract for an import worker. Name the input and output files, forbid invented IDs, and require a check that 98 accepted rows plus 2 rejected rows account for all 100 inputs. Set a stopping rule for inconsistent totals. Render the brief, then remove the acceptance checks and run validation again. The empty list should fail.
+
+**What you gain** — A second team can reuse the same structure with its own file names and counts. Inspect both briefs for the same reconciliation rule.
+
+**When to keep it simple** — For a one-off question, plain language works. Contract validation checks the brief’s structure, leaving the data check to the worker.
 
 ## Why use it
 
@@ -32,15 +54,14 @@ Use it for repeated task types, planner-to-worker handoffs, or rejecting malform
   <img src="docs/flow.svg" alt="Define an outcome, validate the task contract, render the role and brief, then connect runtime checks">
 </picture>
 
-The renderer produces text; it does not execute the task. `validateTaskContract` checks the complete object, including unknown keys. `createTaskContract` builds the supported shape from supplied fields and defaults. [Genesis Suite](https://github.com/your-organization/genesis-suite) connects these briefs to bounded workers, checks and review evidence.
+The renderer produces text; it does not execute the task. `validateTaskContract` checks the complete object, including unknown keys. `createTaskContract` builds the supported shape from supplied fields and defaults. **Genesis Suite** connects these briefs to bounded workers, checks and review evidence.
 
 ## Quickstart
 
 Requires Node.js 20 or later. No dependency installation, account, model or service is needed for the examples.
 
 ```sh
-git clone https://github.com/your-organization/genesis-prompt-kit.git
-cd genesis-prompt-kit
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 node index.cjs render role --role reviewer
@@ -75,7 +96,7 @@ The brief includes the owner, inputs, outputs, acceptance, budget and stop condi
 
 - **A repository needs a better public page.** Render `repository`, supply the code and audience, and apply its content, visual and verification tracks. The [design profile](docs/REPOSITORY-DESIGN-PROMPT.md) was applied across the eleven Genesis repositories; its [trial record](docs/DESIGN-TRIAL.md) distinguishes checked structure from unmeasured user outcomes.
 - **A worker repeatedly misses an edge case.** Render the teaching contract and supply a minimal correct pattern, invariant and failing example. The acceptance task should exercise that failure, rather than asking the worker to “be more careful.”
-- **A multi-package change needs reliable handoffs.** Give each packet its own owner, dependencies and checks, then use [Plan Graph](https://github.com/your-organization/genesis-plan-graph) and [Suite](https://github.com/your-organization/genesis-suite) to connect the workflow.
+- **A multi-package change needs reliable handoffs.** Give each packet its own owner, dependencies and checks, then use **Plan Graph** and **Suite** to connect the workflow.
 
 ## The foundation: analysis, adaptation, verification
 
@@ -93,6 +114,6 @@ No general quality advantage over other prompting systems has been benchmarked h
 
 [API and bounds](module-manifest.json) · [Template source](index.cjs) · [Behavioral tests](test/prompt-kit.test.cjs) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Next: [Review Gate](https://github.com/your-organization/genesis-review-gate) for incomplete-review handling, [Charter Lab](https://github.com/your-organization/genesis-charter-lab) for measured instruction changes, or [Genesis Suite](https://github.com/your-organization/genesis-suite) for the connected workflow.
+Next: **Review Gate** for incomplete-review handling, **Charter Lab** for measured instruction changes, or **Genesis Suite** for the connected workflow.
 
 The complete reusable operating charter is [GENESIS.md](GENESIS.md).
