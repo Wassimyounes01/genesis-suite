@@ -2,9 +2,21 @@
 
 # Genesis Suite
 
-Twenty-one component APIs for explicit, bounded workflows. This release extends the original sixteen components with five draft and measurement controls; it does not change the integrated runner's authority or worker routing automatically.
+Genesis Suite connects **planning, execution and review** across related AI tasks. See which version passed and what needs another check after a change. The 21 components include five optional tools for drafting and measurement. You choose which ones to connect.
 
 **CommonJS · Built-in modules only · Node.js 22.23.2 / 24.14.0 · MIT**
+
+## What happens when the first draft changes?
+
+In the offline demo, a worker creates a JSON file with `schema` set to `1`. Feedback calls for a fresh version with the same format. The suite checks the revision again, then offers that format as a reference for a second file.
+
+- **Revise a deliverable** — Capture a changed requirement while work is in progress. See which checks must run again before you accept the new file.
+- **Share a convention** — Save a useful detail from a reviewed file so another task can find the original source and apply the same rule.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and compare `first`, `adapted` and `dependent` in the output. The [demo](examples/demo.cjs) supplies its own worker and reviewer.
+
+The demo runs locally with simulated responses. For real work you supply the worker, the reviewer and the checks that define success.
 
 ```sh
 npm test
